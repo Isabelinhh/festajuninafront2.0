@@ -1,0 +1,231 @@
+<!-- =========================================
+HOME - index.html
+TAILWIND CSS
+========================================= -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Doces da Roça</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .title {
+      font-family: 'Lobster', cursive;
+    }
+
+    /* ===== FOGUEIRA CURSOR ===== */
+    #fogueira-cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      width: 60px;
+      height: 60px;
+      transform: translate(-50%, -80%);
+    }
+    .chama {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform-origin: bottom center;
+      border-radius: 50% 50% 30% 30%;
+      animation: queimar 0.4s ease-in-out infinite alternate;
+    }
+    .chama-1 { width:22px;height:36px;background:radial-gradient(ellipse at 50% 80%,#ff4500,#ff8c00,#ffd700);margin-left:-11px;animation-duration:0.35s; }
+    .chama-2 { width:16px;height:26px;background:radial-gradient(ellipse at 50% 80%,#ff6200,#ffb400,#fff176);margin-left:-8px;animation-delay:0.1s;animation-duration:0.3s; }
+    .chama-3 { width:10px;height:18px;background:radial-gradient(ellipse at 50% 80%,#fff8e1,#ffe082,#ffca28);margin-left:-5px;animation-delay:0.05s;animation-duration:0.25s; }
+    .troncos { position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:18px;line-height:1; }
+    @keyframes queimar {
+      0%   { transform: scaleX(1)    scaleY(1)    rotate(-3deg); }
+      50%  { transform: scaleX(0.9)  scaleY(1.1)  rotate(2deg);  }
+      100% { transform: scaleX(1.1)  scaleY(0.95) rotate(-2deg); }
+    }
+  </style>
+
+</head>
+
+<body class="bg-zinc-100 p-6">
+
+  <div id="fogueira-cursor">
+    <div class="chama chama-1"></div>
+    <div class="chama chama-2"></div>
+    <div class="chama chama-3"></div>
+    <div class="troncos">🪵</div>
+  </div>
+
+  <main class="bg-[#FFF8EE] rounded-3xl overflow-hidden shadow-2xl">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between px-14 py-8 border-b border-[#F2DDBD]">
+
+      <!-- LOGO -->
+      <div>
+        <h1 class="text-4xl font-bold text-[#6B3B1E]">
+          Doces da Roça
+        </h1>
+
+        <p class="text-sm tracking-[4px] text-[#C97D47] uppercase">
+          Festa Junina
+        </p>
+      </div>
+
+      <!-- MENU -->
+            <!-- MENU -->
+      <nav class="flex gap-10 text-[#6B3B1E] font-medium">
+
+        <a href="./index.html" class="hover:text-pink-600 duration-300">
+          Início
+        </a>
+
+       
+        <a href="./doce.html" class="hover:text-pink-600 duration-300">
+          Doces
+        </a>
+
+      </nav>
+
+      
+
+        
+
+      </nav>
+
+      <!-- BOTÃO -->
+      <button class="bg-pink-500 hover:bg-pink-600 duration-300 text-white px-8 py-4 rounded-full shadow-lg"
+       onclick="window.location.href='./doce.html'">
+        Faça seu pedido
+      </button>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="grid grid-cols-2 items-center px-20 py-20 gap-14">
+
+      <!-- TEXTO -->
+      <div>
+
+        <h2 class="text-7xl font-bold leading-[90px] text-[#5A2E15]">
+
+          O sabor <br>
+          da tradição
+
+          <span class="title text-pink-500 block mt-3">
+            que adoça
+            nossa festa!
+          </span>
+
+        </h2>
+
+        <p class="mt-8 text-zinc-600 text-xl leading-10">
+          Doces típicos feitos com amor para deixar sua Festa Junina ainda mais especial.
+        </p>
+        <button class="mt-10 bg-pink-500 hover:bg-pink-600 duration-300 text-white px-10 py-5 rounded-full text-lg shadow-xl"
+          onclick="window.location.href='./sobre.html'">
+          Conheça nossos doces →
+        </button>
+
+      </div>
+
+      <!-- IMAGEM -->
+      <div>
+
+        <img
+          src="https://images.unsplash.com/photo-1519676867240-f03562e64548?q=80&w=1200&auto=format&fit=crop"
+          class="rounded-[40px] shadow-2xl h-[600px] w-full object-cover">
+
+      </div>
+
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="grid grid-cols-4 gap-10 px-20 py-16 bg-[#FFF3E0]">
+
+      <div class="text-center">
+
+        <div class="text-5xl mb-4">
+          ❤️
+        </div>
+
+        <h3 class="font-bold text-2xl text-[#5A2E15]">
+          Feito com amor
+        </h3>
+
+        <p class="text-zinc-600 mt-3">
+          Receitas tradicionais passadas de geração em geração.
+        </p>
+
+      </div>
+
+      <div class="text-center">
+
+        <div class="text-5xl mb-4">
+          🌽
+        </div>
+
+        <h3 class="font-bold text-2xl text-[#5A2E15]">
+          Ingredientes selecionados
+        </h3>
+
+        <p class="text-zinc-600 mt-3">
+          Tudo fresquinho e de qualidade.
+        </p>
+
+      </div>
+
+      <div class="text-center">
+
+        <div class="text-5xl mb-4">
+          🍮
+        </div>
+
+        <h3 class="font-bold text-2xl text-[#5A2E15]">
+          Sabor que encanta
+        </h3>
+
+        <p class="text-zinc-600 mt-3">
+          Doces que lembram momentos felizes.
+        </p>
+
+      </div>
+
+      <div class="text-center">
+
+        <div class="text-5xl mb-4">
+          🧺
+        </div>
+
+        <h3 class="font-bold text-2xl text-[#5A2E15]">
+          Perfeito para sua festa
+        </h3>
+
+        <p class="text-zinc-600 mt-3">
+          Encomendas para qualquer tipo de celebração.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const fc = document.getElementById('fogueira-cursor');
+    document.addEventListener('mousemove', e => {
+      fc.style.left = e.clientX + 'px';
+      fc.style.top  = e.clientY + 'px';
+    });
+  </script>
+</body>
+
+</html>

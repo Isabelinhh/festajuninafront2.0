@@ -1,0 +1,603 @@
+  <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro — Doces da Roça</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --marrom:      #5A2E15;
+      --marrom-med:  #6B3B1E;
+      --caramelo:    #C97D47;
+      --creme:       #FFF8EE;
+      --creme-2:     #FFF3E0;
+      --borda:       #F2DDBD;
+      --rosa:        #e91e8c;
+      --rosa-esc:    #c2185b;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fdf0e0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── decoração de fundo ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 10%, rgba(255,180,80,.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 90%, rgba(233,30,140,.12) 0%, transparent 60%),
+        repeating-linear-gradient(
+          45deg,
+          transparent 0px,
+          transparent 28px,
+          rgba(201,125,71,.06) 28px,
+          rgba(201,125,71,.06) 30px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── FOGUEIRA CURSOR ── */
+    #fogueira-cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      width: 64px;
+      height: 64px;
+      transform: translate(-50%, -82%);
+    }
+    .chama {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform-origin: bottom center;
+      border-radius: 50% 50% 30% 30%;
+      animation: queimar .4s ease-in-out infinite alternate;
+    }
+    .chama-1 { width:22px;height:38px;background:radial-gradient(ellipse at 50% 80%,#ff4500,#ff8c00,#ffd700);margin-left:-11px;animation-duration:.35s; }
+    .chama-2 { width:16px;height:27px;background:radial-gradient(ellipse at 50% 80%,#ff6200,#ffb400,#fff176);margin-left:-8px;animation-delay:.1s;animation-duration:.3s; }
+    .chama-3 { width:10px;height:19px;background:radial-gradient(ellipse at 50% 80%,#fff8e1,#ffe082,#ffca28);margin-left:-5px;animation-delay:.05s;animation-duration:.25s; }
+    .troncos  { position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:18px;line-height:1; }
+    @keyframes queimar {
+      0%   { transform:scaleX(1)   scaleY(1)   rotate(-3deg); }
+      50%  { transform:scaleX(.9)  scaleY(1.1) rotate(2deg);  }
+      100% { transform:scaleX(1.1) scaleY(.95) rotate(-2deg); }
+    }
+
+    /* ── CARD ── */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--creme);
+      border-radius: 32px;
+      box-shadow: 0 24px 80px rgba(90,46,21,.18), 0 4px 20px rgba(90,46,21,.08);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+    }
+
+    /* topo colorido */
+    .card-topo {
+      background: linear-gradient(135deg, var(--marrom) 0%, #8B4513 60%, var(--caramelo) 100%);
+      padding: 2.5rem 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-topo::after {
+      content: '🌽🎪🌽';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.6rem;
+      opacity: .35;
+      white-space: nowrap;
+    }
+    .card-topo h1 {
+      font-family: 'Lobster', cursive;
+      font-size: 2.6rem;
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+    .card-topo p {
+      color: rgba(255,255,255,.8);
+      font-size: .9rem;
+      margin-top: .5rem;
+      letter-spacing: .05em;
+    }
+
+    /* corpo */
+    .card-corpo {
+      padding: 2.2rem 2.5rem 2.5rem;
+    }
+
+    .campo {
+      margin-bottom: 1.4rem;
+    }
+    .campo label {
+      display: block;
+      font-weight: 600;
+      font-size: .85rem;
+      color: var(--marrom);
+      margin-bottom: .45rem;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+    .campo input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--borda);
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: var(--marrom-med);
+      background: #fff;
+      outline: none;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .campo input:focus {
+      border-color: var(--rosa);
+      box-shadow: 0 0 0 4px rgba(233,30,140,.1);
+    }
+    .campo input::placeholder { color: #c9b49a; }
+
+    /* checkbox termos */
+    .termos-row {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      margin-bottom: 1.8rem;
+      background: var(--creme-2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--borda);
+    }
+    .termos-row input[type=checkbox] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--rosa);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .termos-row label {
+      font-size: .82rem;
+      color: var(--marrom-med);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .termos-row label span {
+      color: var(--rosa);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline dotted;
+    }
+
+    /* botão */
+    .btn-cadastrar {
+      width: 100%;
+      padding: 16px;
+      background: var(--rosa);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 6px 20px rgba(233,30,140,.35);
+      letter-spacing: .02em;
+    }
+    .btn-cadastrar:hover {
+      background: var(--rosa-esc);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(233,30,140,.4);
+    }
+    .btn-cadastrar:active { transform: translateY(0); }
+    .btn-cadastrar:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .rodape-card {
+      text-align: center;
+      margin-top: 1.4rem;
+      font-size: .82rem;
+      color: #aaa;
+    }
+    .rodape-card a { color: var(--caramelo); font-weight: 600; text-decoration: none; }
+    .rodape-card a:hover { color: var(--marrom); }
+
+    /* ── MODAL LGPD ── */
+    #lgpd-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,8,2,.72);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity .35s ease;
+      pointer-events: none;
+    }
+    #lgpd-overlay.aberto {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #lgpd-box {
+      background: var(--creme);
+      border-radius: 28px;
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,.45);
+      transform: scale(.88) translateY(24px);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .35s ease;
+      opacity: 0;
+    }
+    #lgpd-overlay.aberto #lgpd-box {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .lgpd-topo {
+      background: linear-gradient(135deg, #3d1a08 0%, #7a3b10 100%);
+      padding: 2rem;
+      text-align: center;
+    }
+    .lgpd-icon { font-size: 3.2rem; display: block; margin-bottom: .6rem; }
+    .lgpd-topo h2 {
+      font-family: 'Lobster', cursive;
+      font-size: 1.9rem;
+      color: #ffd54f;
+      text-shadow: 0 2px 6px rgba(0,0,0,.4);
+    }
+    .lgpd-topo p {
+      color: rgba(255,255,255,.75);
+      font-size: .82rem;
+      margin-top: .3rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .lgpd-corpo {
+      padding: 1.8rem 2rem 2rem;
+    }
+    .lgpd-destaque {
+      background: #fff8e1;
+      border-left: 4px solid #ffc107;
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--marrom);
+      line-height: 1.5;
+    }
+    .lgpd-texto {
+      font-size: .875rem;
+      color: #777;
+      line-height: 1.75;
+      margin-bottom: 1.6rem;
+    }
+    .lgpd-texto strong { color: var(--marrom-med); }
+
+    .lgpd-itens {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      margin-bottom: 1.6rem;
+    }
+    .lgpd-item {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      background: var(--creme-2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: .84rem;
+      color: var(--marrom-med);
+      border: 1px solid var(--borda);
+    }
+    .lgpd-item .ico { font-size: 1.2rem; flex-shrink: 0; }
+
+    .btn-ciente {
+      width: 100%;
+      padding: 15px;
+      background: var(--rosa);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      box-shadow: 0 6px 20px rgba(233,30,140,.35);
+    }
+    .btn-ciente:hover { background: var(--rosa-esc); transform: translateY(-2px); }
+    .btn-ciente:active { transform: translateY(0); }
+
+    .lgpd-rodape {
+      text-align: center;
+      margin-top: .9rem;
+      font-size: .75rem;
+      color: #bbb;
+    }
+
+    /* ── SUCESSO ── */
+    #sucesso-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,8,2,.72);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity .35s ease;
+      pointer-events: none;
+    }
+    #sucesso-overlay.aberto { opacity: 1; pointer-events: all; }
+    #sucesso-box {
+      background: var(--creme);
+      border-radius: 28px;
+      max-width: 380px;
+      width: 100%;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(0,0,0,.45);
+      transform: scale(.88) translateY(24px);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .35s ease;
+      opacity: 0;
+    }
+    #sucesso-overlay.aberto #sucesso-box { transform: scale(1) translateY(0); opacity: 1; }
+    #sucesso-box .emoji-grande { font-size: 4rem; display: block; margin-bottom: .8rem; }
+    #sucesso-box h3 { font-family: 'Lobster', cursive; font-size: 2rem; color: var(--marrom); margin-bottom: .5rem; }
+    #sucesso-box p { color: #888; font-size: .9rem; line-height: 1.6; margin-bottom: 1.5rem; }
+    #sucesso-box strong { color: var(--rosa); }
+    .btn-voltar {
+      display: inline-block;
+      padding: 13px 36px;
+      background: var(--marrom);
+      color: #fff;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background .2s;
+    }
+    .btn-voltar:hover { background: var(--rosa); }
+
+    /* ── erro de campo ── */
+    .erro-msg { font-size:.78rem; color:#e53935; margin-top:.35rem; display:none; font-weight:600; }
+    .campo.invalido input { border-color: #e53935; }
+    .campo.invalido .erro-msg { display:block; }
+  </style>
+</head>
+
+<body>
+
+  <!-- FOGUEIRA CURSOR -->
+  <div id="fogueira-cursor">
+    <div class="chama chama-1"></div>
+    <div class="chama chama-2"></div>
+    <div class="chama chama-3"></div>
+    <div class="troncos">🪵</div>
+  </div>
+
+  <!-- CARD DE CADASTRO -->
+  <div class="card">
+
+    <div class="card-topo">
+      <h1>Doces da Roça</h1>
+      <p>Cadastre-se e faça seu pedido junino 🎪</p>
+    </div>
+
+    <div class="card-corpo">
+
+      <div class="campo" id="campo-nome">
+        <label for="nome">👤 Seu nome</label>
+        <input type="text" id="nome" placeholder="Ex: João Caipira" autocomplete="name" />
+        <span class="erro-msg">Uai, esqueceu de colocar seu nome, sô!</span>
+      </div>
+
+      <div class="campo" id="campo-email">
+        <label for="email">📧 Seu e-mail</label>
+        <input type="email" id="email" placeholder="Ex: joao@roça.com.br" autocomplete="email" />
+        <span class="erro-msg">Esse e-mail tá errado, uai! Confere aí.</span>
+      </div>
+
+      <div class="termos-row">
+        <input type="checkbox" id="check-termos" />
+        <label for="check-termos">
+          Li e aceito os <span onclick="abrirLGPD()" tabindex="0">Termos de Privacidade Caipira</span> —
+          nossos dados ficam guardados num baú bem trancado! 🪣
+        </label>
+      </div>
+
+      <button class="btn-cadastrar" id="btn-cadastrar" onclick="clicarSeguir()">
+        Seguir  →
+      </button>
+
+      <p class="rodape-card">
+        Já é cadastrado? <a href="./doce.html">Ver os doces →</a>
+      </p>
+
+    </div>
+  </div>
+
+  <!-- ── MODAL LGPD ── -->
+  <div id="lgpd-overlay">
+    <div id="lgpd-box">
+
+      <div class="lgpd-topo">
+        <span class="lgpd-icon">🪣🔒</span>
+        <h2>LGPD Caipira</h2>
+        <p>Lei Geral de Proteção dos Trem</p>
+      </div>
+
+      <div class="lgpd-corpo">
+
+        <div class="lgpd-destaque">
+          "Uai, seus dados tão guardado num baú!" 🤠
+        </div>
+
+        <p class="lgpd-texto">
+          Nóis respeita seus dados mais do que respeita a receita da vovó. Aqui na Doces da Roça, 
+          <strong>nada sai do baú sem você mandar</strong>. Seus trem fica trancado, seguro e bem
+          cuidado, igual galinha choca no ovo. 🐔
+        </p>
+
+        <div class="lgpd-itens">
+          <div class="lgpd-item">
+            <span class="ico">🌽</span>
+            <span>Seus dados são usados só pra fazer seu pedido certinho.</span>
+          </div>
+          <div class="lgpd-item">
+            <span class="ico">🚫</span>
+            <span>Nóis não vende, não repassa e não espalha seus trem pra ninguém.</span>
+          </div>
+          <div class="lgpd-item">
+            <span class="ico">📧</span>
+            <span>Seu e-mail só recebe novidade da festança, nada de spam, viu?</span>
+          </div>
+          <div class="lgpd-item">
+            <span class="ico">🔑</span>
+            <span>Qualquer hora você pode pedir pra apagar seus dados, basta falar com nóis.</span>
+          </div>
+        </div>
+
+        <button class="btn-ciente">
+          🤝 Tô ciente, uai!
+        </button>
+
+        <p class="lgpd-rodape">
+          Ao clicar você concorda com nossa Política de Privacidade da Roça • v1.0
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL SUCESSO ── -->
+  <div id="sucesso-overlay">
+    <div id="sucesso-box">
+      <span class="emoji-grande">🎉</span>
+      <h3>Vixe! Deu certo!</h3>
+      <p>
+        Bem-vindo(a), <strong id="nome-boas-vindas"></strong>!<br>
+        Seu cadastro foi feito com todo amor caipira. Agora é só escolher os doces! 🌽
+      </p>
+      <button class="btn-voltar" onclick="irParaInicio()">Ir para início →</button>
+    </div>
+  </div>
+
+  <script>
+    // ── Fogueira cursor ──
+    const fc = document.getElementById('fogueira-cursor');
+    document.addEventListener('mousemove', e => {
+      fc.style.left = e.clientX + 'px';
+      fc.style.top  = e.clientY + 'px';
+    });
+
+    // ── LGPD modal ──
+    function abrirLGPD() {
+      document.getElementById('lgpd-overlay').classList.add('aberto');
+    }
+
+    function fecharLGPD() {
+      document.getElementById('check-termos').checked = true;
+      document.getElementById('lgpd-overlay').classList.remove('aberto');
+    }
+
+    // fechar clicando fora
+    document.getElementById('lgpd-overlay').addEventListener('click', function(e) {
+      if (e.target === this) fecharLGPD();
+    });
+
+    // ── Clicar em Seguir ── abre LGPD primeiro se campos válidos
+    function clicarSeguir() {
+      if (!validarCamposBasicos()) return;
+      abrirLGPD();
+    }
+
+    // ── Botão "Tô ciente, uai!" ── fecha modal e conclui cadastro
+    document.querySelector('.btn-ciente').addEventListener('click', function() {
+      fecharLGPD();
+      setTimeout(() => {
+        concluirCadastro();
+      }, 400);
+    });
+
+    // ── Validação básica (nome + email) ──
+    function validarCamposBasicos() {
+      let ok = true;
+      const nome  = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      document.getElementById('campo-nome').classList.toggle('invalido', nome.length < 2);
+      if (nome.length < 2) ok = false;
+
+      const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      document.getElementById('campo-email').classList.toggle('invalido', !emailValido);
+      if (!emailValido) ok = false;
+
+      return ok;
+    }
+
+    // ── Conclui cadastro após aceitar LGPD ──
+    function concluirCadastro() {
+      const nome = document.getElementById('nome').value.trim();
+      document.getElementById('nome-boas-vindas').textContent = nome;
+      document.getElementById('sucesso-overlay').classList.add('aberto');
+    }
+
+    // ── tentarCadastrar mantido para compatibilidade ──
+    function tentarCadastrar() { clicarSeguir(); }
+
+    // fechar clicando fora do sucesso
+    document.getElementById('sucesso-overlay').addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('aberto');
+    });
+
+    function irParaInicio() {
+      window.location.href = './index.html';
+    }
+
+    // limpa erro ao digitar
+    document.getElementById('nome').addEventListener('input', () => {
+      document.getElementById('campo-nome').classList.remove('invalido');
+    });
+    document.getElementById('email').addEventListener('input', () => {
+      document.getElementById('campo-email').classList.remove('invalido');
+    });
+  </script>
+
+</body>
+</html>
